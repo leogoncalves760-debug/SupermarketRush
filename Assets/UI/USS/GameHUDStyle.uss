@@ -45,3 +45,91 @@
     color: white;
     margin-bottom: 10px;
 }
+
+#ChecklistItems {
+    flex-direction: column;
+    width: 100%;
+}
+
+.shopping-item {
+    font-size: 24px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    margin-top: 5px;
+    margin-bottom: 8px;
+    min-height: 32px;
+}
+
+.shopping-item-collected {
+    color: rgb(140, 255, 170);
+    -unity-font-style: bold;
+}
+
+#ResultPanel {
+    width: 358px;
+    height: 255px;
+
+    background-color: rgb(245, 238, 227);
+    border-radius: 16px;
+
+    padding: 18px;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+
+#ResultTitle {
+    font-size: 26px;
+    color: rgb(40, 55, 70);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin-bottom: 10px;
+}
+
+#ResultStars {
+    font-size: 36px;
+    color: rgb(235, 180, 45);
+    margin-bottom: 16px;
+}
+
+#ResultButton {
+    width: 200px;
+    height: 44px;
+    font-size: 17px;
+    color: white;
+    background-color: rgb(53, 75, 97);
+    border-radius: 10px;
+}
+
+#ResultOverlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    background-color: rgba(0, 0, 0, 0.45);
+
+    justify-content: center;
+    align-items: center;
+}
+
+#RetryButton {
+    width: 200px;
+    height: 36px;
+
+    margin-top: 8px;
+
+    background-color: rgb(220, 225, 230);
+    color: rgb(53, 75, 97);
+
+    font-size: 16px;
+    -unity-font-style: bold;
+
+    border-radius: 8px;
+}
+
