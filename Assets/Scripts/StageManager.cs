@@ -184,19 +184,9 @@ public class StageManager : MonoBehaviour
             SceneManager.GetActiveScene().buildIndex
         );
     }
-
-    [Header("Main Menu")]
-    [SerializeField] private string mainMenuSceneName;
-
     private void FinishGame()
     {
-        if (string.IsNullOrEmpty(mainMenuSceneName))
-        {
-            Debug.LogWarning("Main Menu scene is not assigned!");
-            return;
-        }
-
-        SceneManager.LoadScene(mainMenuSceneName);
+        Debug.Log("Supermarket Rush completed!");
     }
 }
 
