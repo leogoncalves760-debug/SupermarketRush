@@ -21,7 +21,7 @@ public class UIController : MonoBehaviour
 
     void StartButtonPressed()
     {
-        SceneManager.LoadScene("Game");
+        SceneManager.LoadScene("LVL1");
         Debug.Log("Start game pressed!");
     }
 
