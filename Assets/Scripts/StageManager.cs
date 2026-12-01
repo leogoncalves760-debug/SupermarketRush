@@ -14,6 +14,19 @@ public class StageManager : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private HUDController hud;
+    
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioSource timerSource;
+    [SerializeField] private float warningTime = 10f;
+    [SerializeField] private AudioClip timerClip;
+    [SerializeField] private AudioClip winClip;
+    [SerializeField] private AudioClip threeStarsClip;
+    [SerializeField] private AudioClip loseClip;
+    [SerializeField] private AudioClip grabClip;
+    [SerializeField] private AudioClip errorClip;
+    
+    private bool timerSoundStarted;
 
     private float timeRemaining;
     private int lives;
@@ -42,6 +55,13 @@ public class StageManager : MonoBehaviour
 
         timeRemaining -= Time.deltaTime;
         timeRemaining = Mathf.Max(0, timeRemaining);
+        
+        if (!timerSoundStarted && timeRemaining <= warningTime && timeRemaining > 0f)
+        {
+            timerSoundStarted = true;
+            timerSource.clip = timerClip;
+            timerSource.Play();
+        }
 
         UpdateStars();
         hud.UpdateTimer(timeRemaining);
@@ -99,6 +119,7 @@ public class StageManager : MonoBehaviour
 
         if (isRequired && !collectedItems.Contains(itemName))
         {
+            audioSource.PlayOneShot(grabClip);
             collectedItems.Add(itemName);
 
             hud.CheckItem(itemName);
@@ -111,6 +132,7 @@ public class StageManager : MonoBehaviour
         }
         else if (!isRequired)
         {
+            audioSource.PlayOneShot(errorClip);
             lives = Mathf.Max(0, lives - 1);
             hud.UpdateLives(lives, CurrentStage.startingLives);
 
@@ -147,6 +169,8 @@ public class StageManager : MonoBehaviour
         if (success)
         {
             bool isLastStage = string.IsNullOrEmpty(nextSceneName);
+            audioSource.PlayOneShot(stars == 3 ? threeStarsClip : winClip);
+            
 
             hud.ShowResult(
                 "Congratulations!",
@@ -159,6 +183,7 @@ public class StageManager : MonoBehaviour
         }
         else
         {
+            audioSource.PlayOneShot(loseClip);
             hud.ShowResult(
                 "Oh no! Try again!",
                 stars,
