@@ -1,124 +1,178 @@
+
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using UnityEngine.InputSystem;
 
 public class HUDController : MonoBehaviour
 {
+    // HUD elements
     private Label heartsLabel;
     private Label timerLabel;
-    private Label starsVisualLabel;
+    private Label starsLabel;
+    private VisualElement checklistItems;
 
-    private Label item1Label;
-    private Label item2Label;
-    private Label item3Label;
+    private readonly Dictionary<string, Label> itemLabels =
+        new Dictionary<string, Label>();
 
-    private float timeRemaining = 60f;
-    private int lives = 3;
-    private int stars = 3;
+    // Result screen
+    private VisualElement resultOverlay;
+    private Label resultTitle;
+    private Label resultStars;
 
-    private bool item1Collected = false;
-    private bool item2Collected = false;
-    private bool item3Collected = false;
+    private Button resultButton;
+    private Button retryButton;
 
-    void Start()
+    // Button actions
+    private Action resultButtonAction;
+    private Action retryButtonAction;
+
+    private void Awake()
     {
-        var root = GetComponent<UIDocument>().rootVisualElement;
+        VisualElement root =
+            GetComponent<UIDocument>().rootVisualElement;
 
+        // Find gameplay HUD elements
         heartsLabel = root.Q<Label>("HeartsLabel");
         timerLabel = root.Q<Label>("TimerLabel");
-        starsVisualLabel = root.Q<Label>("StarsVisualLabel");
+        starsLabel = root.Q<Label>("StarsVisualLabel");
+        checklistItems = root.Q<VisualElement>("ChecklistItems");
 
-        item1Label = root.Q<Label>("Item1Label");
-        item2Label = root.Q<Label>("Item2Label");
-        item3Label = root.Q<Label>("Item3Label");
+        // Find result screen elements
+        resultOverlay = root.Q<VisualElement>("ResultOverlay");
+        resultTitle = root.Q<Label>("ResultTitle");
+        resultStars = root.Q<Label>("ResultStars");
 
-        UpdateHUD();
+        resultButton = root.Q<Button>("ResultButton");
+        retryButton = root.Q<Button>("RetryButton");
+
+        // Connect buttons
+        resultButton.clicked += OnResultButtonClicked;
+        retryButton.clicked += OnRetryButtonClicked;
+
+        // Hide result screen when the game starts
+        HideResult();
     }
 
-    void Update()
+    // Create the shopping list for the current stage
+    public void CreateChecklist(string[] items)
     {
-        if (timeRemaining > 0)
+        checklistItems.Clear();
+        itemLabels.Clear();
+
+        foreach (string item in items)
         {
-            timeRemaining -= Time.deltaTime;
-            if (timeRemaining < 0)
-                timeRemaining = 0;
+            Label label = new Label("☐ " + item);
+
+            label.AddToClassList("shopping-item");
+
+            checklistItems.Add(label);
+            itemLabels.Add(item, label);
+        }
+    }
+
+    // Check off a collected product
+    public void CheckItem(string itemName)
+    {
+        if (itemLabels.TryGetValue(itemName, out Label label))
+        {
+            label.text = "☑ " + itemName;
+
+            label.AddToClassList(
+                "shopping-item-collected"
+            );
+        }
+    }
+
+    // Display remaining hearts
+    public void UpdateLives(int lives, int maxLives)
+    {
+        string result = "";
+
+        for (int i = 0; i < maxLives; i++)
+        {
+            result += i < lives ? "♥ " : "♡ ";
         }
 
-        // Testing keys using the NEW Input System
-
-        if (Keyboard.current != null)
-        {
-            if (Keyboard.current.digit1Key.wasPressedThisFrame)
-                item1Collected = true;
-
-            if (Keyboard.current.digit2Key.wasPressedThisFrame)
-                item2Collected = true;
-
-            if (Keyboard.current.digit3Key.wasPressedThisFrame)
-                item3Collected = true;
-
-            if (Keyboard.current.hKey.wasPressedThisFrame)
-            {
-                lives--;
-                if (lives < 0)
-                    lives = 0;
-            }
-        }
-
-        CalculateStars();
-        UpdateHUD();
+        heartsLabel.text = result.TrimEnd();
     }
 
-    void UpdateHUD()
+    // Display remaining time
+    public void UpdateTimer(float remainingTime)
     {
-        heartsLabel.text = GetHeartDisplay(lives);
-        timerLabel.text = "Time: " + Mathf.CeilToInt(timeRemaining);
-        starsVisualLabel.text = GetStarDisplay(stars);
-
-        item1Label.text = item1Collected ? "☑ Milk" : "☐ Milk";
-        item2Label.text = item2Collected ? "☑ Bread" : "☐ Bread";
-        item3Label.text = item3Collected ? "☑ Apple" : "☐ Apple";
+        timerLabel.text =
+            "Time: " + Mathf.CeilToInt(remainingTime);
     }
 
-    void CalculateStars()
-    {
-        if (timeRemaining >= 40)
-            stars = 3;
-        else if (timeRemaining >= 20)
-            stars = 2;
-        else if (timeRemaining >= 5)
-            stars = 1;
-        else
-            stars = 0;
-    }
-
-    string GetHeartDisplay(int currentLives)
+    // Display remaining stars
+    public void UpdateStars(int stars)
     {
         string result = "";
 
         for (int i = 0; i < 3; i++)
         {
-            if (i < currentLives)
-                result += "♥ ";
-            else
-                result += "♡ ";
+            result += i < stars ? "★ " : "☆ ";
         }
 
-        return result.TrimEnd();
+        starsLabel.text = result.TrimEnd();
     }
 
-    string GetStarDisplay(int currentStars)
+    // Show the stage result screen
+    public void ShowResult(
+        string title,
+        int stars,
+        string buttonText,
+        Action buttonAction,
+        bool showRetry,
+        Action retryAction)
     {
-        string result = "";
+        resultTitle.text = title;
 
-        for (int i = 0; i < 3; i++)
-        {
-            if (i < currentStars)
-                result += "★ ";
-            else
-                result += "☆ ";
-        }
+        resultStars.text =
+            new string('★', stars) +
+            new string('☆', 3 - stars);
 
-        return result.TrimEnd();
+        // Main button: Next Level, Finish or Retry
+        resultButton.text = buttonText;
+        resultButtonAction = buttonAction;
+
+        // Optional second button: Try Again
+        retryButton.style.display =
+            showRetry ? DisplayStyle.Flex : DisplayStyle.None;
+
+        retryButtonAction = retryAction;
+
+        // Display the overlay
+        resultOverlay.style.display = DisplayStyle.Flex;
+    }
+
+    // Hide the result screen during gameplay
+    public void HideResult()
+    {
+        resultOverlay.style.display = DisplayStyle.None;
+        retryButton.style.display = DisplayStyle.None;
+
+        resultButtonAction = null;
+        retryButtonAction = null;
+    }
+
+    private void OnResultButtonClicked()
+    {
+        resultButtonAction?.Invoke();
+    }
+
+    private void OnRetryButtonClicked()
+    {
+        retryButtonAction?.Invoke();
+    }
+
+    private void OnDestroy()
+    {
+        if (resultButton != null)
+            resultButton.clicked -= OnResultButtonClicked;
+
+        if (retryButton != null)
+            retryButton.clicked -= OnRetryButtonClicked;
     }
 }
+
