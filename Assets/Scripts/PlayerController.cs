@@ -9,6 +9,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed;
     [SerializeField] private float jumpForce;
     
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip runClip;
+    
     private Rigidbody rb;
     private Vector2 moveInput;
     private bool isGrounded;
@@ -16,12 +19,14 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        audioSource = GetComponent<AudioSource>();
     }
     
 
     public void Move(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
+        audioSource.Play();
     }
 
     public void Jump(InputAction.CallbackContext context)
