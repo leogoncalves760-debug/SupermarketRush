@@ -9,6 +9,8 @@ public class PlayerGrab : MonoBehaviour
     [Header("Hand Detection")]
     [SerializeField] private HandGrabSensor handSensor;
 
+    public Animator handAnimator;
+
     private void OnEnable()
     {
         if (grabAction != null)
@@ -29,6 +31,12 @@ public class PlayerGrab : MonoBehaviour
 
     private void OnGrab(InputAction.CallbackContext context)
     {
+        if (handAnimator != null)
+        {
+            handAnimator.SetTrigger("Grab");
+            Debug.Log("Grabbed!");
+        }
+
         if (handSensor != null)
         {
             handSensor.TryGrab();
