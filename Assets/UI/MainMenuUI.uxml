@@ -1,10 +1,20 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/USS/MainMenuStyle.uss" />
+    <Style src="project://database/Assets/UI/USS/DialogStyle.uss" />
     <ui:VisualElement name="start-screen-bg" class="main-menu">
         <ui:VisualElement name="menu-bg" class="menu-column">
             <ui:Button name="start-button" text="Start Game" class="menu-button" />
             <ui:Button name="credits-button" text="Credits" class="menu-button" />
             <ui:Button name="quit-button" text="Quit" class="menu-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="quit-confirm" class="overlay">
+            <ui:VisualElement class="dialog">
+                <ui:Label text="Are you sure?" class="dialog-title" />
+                <ui:VisualElement class="dialog-row">
+                    <ui:Button name="quit-yes" text="Yes" class="dialog-button" />
+                    <ui:Button name="quit-no" text="No" class="dialog-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

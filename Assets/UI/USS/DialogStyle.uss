@@ -1,0 +1,47 @@
+/* Full-screen dimmed overlay (pause menu, quit confirmation). Hidden until shown from code. */
+.overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.dialog {
+    padding: 30px 50px;
+    align-items: center;
+    background-color: rgb(245, 238, 227);
+    border-radius: 24px;
+}
+
+.dialog-title {
+    margin-bottom: 20px;
+    font-size: 44px;
+    -unity-font-style: bold;
+    color: rgb(91, 46, 20);
+}
+
+.dialog-row {
+    flex-direction: row;
+}
+
+/* Two classes so these rules beat the default theme's .unity-button styles. */
+.dialog .dialog-button {
+    width: 260px;
+    height: 70px;
+    margin: 8px;
+    font-size: 32px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(161, 73, 43);
+    border-width: 0;
+    border-radius: 35px;
+}
+
+.dialog .dialog-button:hover {
+    background-color: rgb(190, 92, 56);
+}
