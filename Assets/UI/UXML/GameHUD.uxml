@@ -1,13 +1,13 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/USS/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=e05c5dfaa1161d74a841df897dd215f3&amp;type=3#GameHUDStyle"/>
-    <Style src="project://database/Assets/UI/USS/DialogStyle.uss"/>
+    <Style src="project://database/Assets/UI/USS/DialogStyle.uss?fileID=7433441132597879392&amp;guid=31ab5a6b8ec114c10a942ad4617cbddf&amp;type=3#DialogStyle"/>
     <ui:VisualElement name="TopBar" style="flex-grow: 1;">
         <ui:Label text="♥ ♥ ♥" name="HeartsLabel" style="color: rgb(255, 0, 0); font-size: 60px;"/>
         <ui:Label text="Time: 60" name="TimerLabel" style="font-size: 40px;"/>
         <ui:Label text="★ ★ ★" name="StarsVisualLabel" style="color: rgb(255, 192, 0); font-size: 60px;"/>
     </ui:VisualElement>
     <ui:VisualElement name="ChecklistPanel" style="flex-grow: 1; height: 336px; bottom: 27px; left: 28px;">
-        <ui:Label text="Shoppig List:" name="ChecklistTitle" style="justify-content: flex-start; font-size: 35px;"/>
+        <ui:Label text="Shopping List:" name="ChecklistTitle" style="justify-content: flex-start; font-size: 35px;"/>
         <ui:VisualElement name="ChecklistItems" style="flex-grow: 1;"/>
     </ui:VisualElement>
     <ui:VisualElement name="ResultOverlay" style="flex-grow: 1; display: flex;">
