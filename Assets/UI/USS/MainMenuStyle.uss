@@ -1,0 +1,66 @@
+/* Full-screen background; centres the button column. */
+.main-menu {
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(45, 56, 75, 0.475);
+    background-image: url("project://database/Assets/Materials/produce-texture.jpg?fileID=2800000&guid=7380a91d34ac74031abb8c4dd562a292&type=3#produce-texture");
+    -unity-background-image-tint-color: rgb(255, 238, 131);
+}
+
+/* Column sized to its content, so the buttons never stretch to fill the screen. */
+.menu-column {
+    flex-grow: 0;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Two classes so these rules beat the default theme's .unity-button styles. */
+.main-menu .menu-button {
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 460px;
+    height: 110px;
+    margin: 14px 0;
+    padding: 0;
+    font-size: 56px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=2230732570650464555&guid=1a52b1a13e4ca134985153f81cce8487&type=3#NotInter-Regular");
+    color: rgb(255, 255, 255);
+    background-color: rgb(161, 73, 43);
+    border-width: 10px;
+    border-color: rgb(91, 46, 20);
+    border-radius: 60px;
+}
+
+.main-menu .menu-button:hover {
+    background-color: rgb(190, 92, 56);
+}
+
+.main-menu .menu-button:active {
+    background-color: rgb(130, 58, 33);
+}
+
+/* Credits: names stacked and centred on a dark panel. */
+.credits-panel {
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 30px 80px;
+    background-color: rgba(91, 46, 20, 0.88);
+    border-radius: 30px;
+}
+
+.credits-title {
+    margin-bottom: 20px;
+    font-size: 64px;
+    -unity-font-style: bold;
+    color: rgb(255, 238, 131);
+}
+
+.credits-name {
+    margin: 8px 0;
+    font-size: 44px;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+}

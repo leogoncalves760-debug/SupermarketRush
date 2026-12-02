@@ -52,6 +52,9 @@ public class HUDController : MonoBehaviour
 
         // Hide result screen when the game starts
         HideResult();
+
+        // Esc pause menu (lives in this HUD's UXML)
+        if (!GetComponent<PauseMenu>()) gameObject.AddComponent<PauseMenu>();
     }
 
     // Create the shopping list for the current stage
