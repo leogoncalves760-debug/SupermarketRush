@@ -27,6 +27,7 @@ public class StageManager : MonoBehaviour
     [SerializeField] private AudioClip errorClip;
     
     private bool timerSoundStarted;
+    
 
     private float timeRemaining;
     private int lives;
