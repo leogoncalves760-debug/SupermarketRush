@@ -57534,6 +57534,10 @@ PrefabInstance:
       propertyPath: stageManager
       value: 
       objectReference: {fileID: 2031546553}
+    - target: {fileID: 6630709524467812939, guid: 02c1e784fbf29af4a889898d0f98e6f0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.344
+      objectReference: {fileID: 0}
     - target: {fileID: 8966688246294765188, guid: 02c1e784fbf29af4a889898d0f98e6f0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

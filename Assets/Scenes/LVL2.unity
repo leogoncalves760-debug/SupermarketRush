@@ -41569,6 +41569,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: FisrtPersonArms
       objectReference: {fileID: 0}
+    - target: {fileID: 5606786406033578600, guid: 02c1e784fbf29af4a889898d0f98e6f0, type: 3}
+      propertyPath: stageManager
+      value: 
+      objectReference: {fileID: 359124211}
+    - target: {fileID: 6630709524467812939, guid: 02c1e784fbf29af4a889898d0f98e6f0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.248
+      objectReference: {fileID: 0}
+    - target: {fileID: 6630709524467812939, guid: 02c1e784fbf29af4a889898d0f98e6f0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.321
+      objectReference: {fileID: 0}
     - target: {fileID: 8966688246294765188, guid: 02c1e784fbf29af4a889898d0f98e6f0, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.066
