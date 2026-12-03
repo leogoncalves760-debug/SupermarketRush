@@ -11,6 +11,7 @@ public class StageManager : MonoBehaviour
 
     [Header("Scene Progression")]
     [SerializeField] private string nextSceneName;
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
 
     [Header("References")]
     [SerializeField] private HUDController hud;
@@ -213,6 +214,7 @@ public class StageManager : MonoBehaviour
     private void FinishGame()
     {
         Debug.Log("Supermarket Rush completed!");
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 }
 

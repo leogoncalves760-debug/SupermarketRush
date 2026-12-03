@@ -6,7 +6,7 @@
         <ui:Label text="Time: 60" name="TimerLabel" style="font-size: 40px;"/>
         <ui:Label text="★ ★ ★" name="StarsVisualLabel" style="color: rgb(255, 192, 0); font-size: 60px;"/>
     </ui:VisualElement>
-    <ui:VisualElement name="ChecklistPanel" style="flex-grow: 1; height: 336px; bottom: 27px; left: 28px;">
+    <ui:VisualElement name="ChecklistPanel" style="flex-grow: 1; height: 450px; bottom: 26px; left: 49px;">
         <ui:Label text="Shopping List:" name="ChecklistTitle" style="justify-content: flex-start; font-size: 35px;"/>
         <ui:VisualElement name="ChecklistItems" style="flex-grow: 1;"/>
     </ui:VisualElement>
